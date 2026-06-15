@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Travel aesthetic - warm neutral with teal accents for nature/ocean */
+  --bg: #F8F7F4;
+  --card: #FFFFFF;
+  --text: #1C2526;
+  --text-muted: #5C6B6D;
+  --accent: #0F766E;       /* deep teal */
+  --accent-light: #14B8A6;
+  --gold: #B8860B;
+  --border: #E5E2D9;
+  --tag-bg: #F1EDE3;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-geist-sans);
+}
+
+/* Nice card and tag styles for pension discovery */
+.pension-card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.pension-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: var(--tag-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.kto-badge {
+  background: linear-gradient(90deg, #0F766E, #14B8A6);
+  color: white;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.filter-chip {
+  transition: all 0.1s ease;
+}
+
+.filter-chip.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Leaflet overrides for clean look */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.leaflet-container {
+  font-family: var(--font-geist-sans);
+}
